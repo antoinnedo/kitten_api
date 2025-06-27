@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KittenApp</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header from your index page -->
+  <header class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-6">
+      <h1 class="text-3xl font-bold text-gray-900">Kitten-o-Rama</h1>
+      <p class="text-gray-600">The premier destination for kitten admiration.</p>
+    </div>
+  </header>
+
+  <!-- Main content with the kitten's details -->
+  <main class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+
+      <%# This is where the success notice will appear after an update %>
+      <% if notice %>
+        <p id="notice" class="text-green-700 bg-green-100 p-3 rounded-md mb-6"><%= notice %></p>
+      <% end %>
+
+      <div class="flex items-center space-x-6 mb-6">
+        <%#
+          FIX: Using the instance variable @kitten, which is available on the show page.
+          Also using the loremflickr API for kitten pictures.
+        %>
+        <img src="https://loremflickr.com/400/300/kitten?lock=<%= @kitten.id %>" alt="A picture of <%= @kitten.name %>" class="w-32 h-32 object-cover rounded-full shadow-md border-4 border-white">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900"><%= @kitten.name %></h2>
+          <p class="text-lg text-gray-600">Age: <%= @kitten.age %> months</p>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-200 pt-6">
+        <h3 class="text-xl font-semibold mb-4 text-gray-800">Kitten Stats</h3>
+        <div class="grid grid-cols-2 gap-8 text-center">
+          <div>
+            <p class="font-semibold text-indigo-600 text-sm uppercase tracking-wider">Cuteness</p>
+            <p class="text-4xl font-bold text-gray-900"><%= @kitten.cuteness %><span class="text-2xl text-gray-500">/10</span></p>
+          </div>
+          <div>
+            <p class="font-semibold text-indigo-600 text-sm uppercase tracking-wider">Softness</p>
+            <p class="text-4xl font-bold text-gray-900"><%= @kitten.softness %><span class="text-2xl text-gray-500">/10</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end pt-8 mt-8 space-x-4 border-t border-gray-200">
+        <%= link_to 'Edit this kitten', edit_kitten_path(@kitten), class: "text-gray-600 hover:text-gray-800 font-bold py-2 px-4 rounded" %>
+        <%= link_to 'Back to all kittens', kittens_path, class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow cursor-pointer transition-colors duration-200" %>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
